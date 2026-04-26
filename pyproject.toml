@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finnews-signal"
+version = "0.1.0"
+description = "Financial News Sentiment to Market Signal — FinBERT in production with TF-IDF/sklearn Dataiku-friendly fallback + event-study backtest"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "pandas",
+  "scikit-learn>=1.4",
+  "matplotlib",
+  "seaborn",
+  "joblib",
+  "pyarrow",
+  "scipy",
+  "transformers>=4.40",
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic>=2",
+  "mlflow",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "httpx",
+  "ruff",
+  "jupyterlab",
+  "nbformat",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
